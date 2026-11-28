@@ -95,18 +95,22 @@
               ]
             }
           ],
-          "max_bad_fraction": 0.02,
-          "why": "max_bad_fraction 2%: the THX logo is exact in most runs, but a run can land a step off at the end of the fade. Windows D3D11 runs 20261025-003048 and 003148 (toolkit 6a4ca369): bad 0.39%, mae <= 0.17.",
-          "regions": [
+          "why": "the THX logo is a movie on its own wall-time clock while the frame is taken at a fixed flip, so flip 601 shows another of its frames on each host and run. Native Windows reaches the movie later: it opens thx.mad after flip 216 (3984 ms) against flip 170 on Proton and 168 on Metal, so at flip 601 the movie has played 6953 ms on Windows against 7380 ms on Proton and 7260 ms on Metal, about 430 ms behind. The logo and text hold still; only the glint and its flare move, so they are masked and the rest is held at the default limits (with the mask, bad <= 0.02% against the Proton and Metal references and <= 0.23% against the older d3d11-windows reference, in every Windows, Proton and Metal run on hand, 2026-10-25 to 2026-11-27).",
+          "masks": [
             {
               "rect": [
-                192,
-                64,
-                256,
-                320
+                160,
+                96,
+                320,
+                288
               ],
-              "max_tile_bad_fraction": 1.0,
-              "why": "the glint that sweeps the logo plays on the movie's wall-time clock, so a fixed flip catches it at another spot each run (Proton 20261025-073138 vs ref: 1.6% of pixels, all inside x 208-416 y 88-384, tile 62.4% at 256,256). Outside the band the tile limit holds; a missing logo still fails the 2% limit"
+              "why": "the glint and lens flare that sweep the logo (x 168-507, y 108-368 over 9 runs, a few stray pixels further out; the glint's right tail past x 479 stays outside the mask and spends the default 1% budget, up to 711 pixels or 0.23%). Unmasked they put 1.6 to 3.7% of the frame past tol 8 against a reference at another point of the movie (Windows 20261127-114906: 2.54%, worst tile 91.8% at 256,256)",
+              "presence": {
+                "pixel_tol": 8,
+                "max_bad_fraction": 0.18,
+                "max_channel_mae": 8,
+                "why": "the logo must still be under the mask, in place and whole: real frames give at most 13.5% of its pixels past tol 8 and mae 5.3 against either reference; the limits fail a black or fade-in frame (40 to 42%, mae 52), the top third of the mask blacked out (mae 15.2) and the logo shifted 4 px (15.6%, mae 11.1)"
+              }
             }
           ]
         },

@@ -29,8 +29,16 @@ every 5 s (dump N is flip 60·N+1).
     from ~+295), press-start +438 (START at ~+545), hdd +95 (of ~158), main
     +239 (settled from ~+55), from the reference run 20261025-073138.
   - dumps 5 and 10: the THX fade-in and logo, unanchored. The movie follows
-    wall time, so the glint on the logo moves between runs; dump 10 has a
-    region over its path with no tile limit (2% of pixels still gate it).
+    wall time, so the glint on the logo moves between runs; dump 10 masks
+    its path (x 160-479, y 96-383) with a presence check that the logo is
+    still there, and holds the rest at the default 1%. A 2% limit with a
+    tile-free band (the first form) failed every native Windows run:
+    the movie runs on wall time but the frame is taken at a
+    fixed flip, and Windows reaches the movie later (thx.mad opens after
+    flip 216 against 170 on Proton and 168 on Metal), so at flip 601 its
+    movie is about 430 ms behind the reference and two glints that do not
+    overlap put 2.5 to 3.7% of the frame off. The glint's right tail past
+    x 479 stays outside the mask and spends the 1% budget (at most 0.23%).
   - the title, press-start, hdd and main frames allow 3% bad pixels for the
     falling snowflakes (up to 1.3% of pixels, worst tile under 45%, in the Proton and Metal
     passes).

@@ -52,6 +52,13 @@ set(XBOXRECOMP_ENHANCE ON CACHE BOOL
 # and provides the 'xboxrecomp' umbrella target to link against.
 add_subdirectory(${XBOXRECOMP_DIR} ${CMAKE_BINARY_DIR}/xboxrecomp)
 
+# A toolkit with an environment table (recomp_env) takes this game's defaults
+# for its keys from src/env/recomp_env_game.h (run-ahead off).
+if(TARGET recomp_env)
+    target_compile_definitions(recomp_env PUBLIC RECOMP_ENV_HAVE_GAME_KEYS)
+    target_include_directories(recomp_env PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/env)
+endif()
+
 # ── Recompiled game executable ──────────────────────────────────
 
 # Collect generated recompiled code.
