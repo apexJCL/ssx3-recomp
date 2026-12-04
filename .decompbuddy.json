@@ -1,0 +1,5 @@
+{
+  "title": "SSX 3",
+  "description": "A native port of SSX 3 (original Xbox) for Windows, the Steam Deck and macOS, made by static recompilation.",
+  "install_notes": "Download the SSX 3 build wizard for your system from the releases page and run it. It builds the game on your computer from your own SSX 3 disc: an Xbox disc image (.iso) or its extracted folder. No game files are included or downloaded: you need your own copy."
+}

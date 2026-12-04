@@ -18,10 +18,10 @@ developers' side is in [developers.md](developers.md).
 
 | You play on | Bundle | Graphics | Audio | Status |
 |---|---|---|---|---|
-| Steam Deck, Linux (Proton) | `steamos` (the Windows build, run under Proton through `umu-run`) | Direct3D 11 (DXVK) | XAudio2 (FAudio) | Tested: title screen into a race. |
+| Steam Deck, Linux (Proton) | `steamos` (the Windows build, run under Proton through `umu-run`) | Direct3D 11 (DXVK) | XAudio2 (FAudio) | Playable: the front end into a race. |
 | Steam Deck, or an x86-64 Linux with glibc 2.31+ and Vulkan (testing) | `linux` (the native build, no Proton) | Direct3D 11 over Vulkan (DXVK-native) | SDL3 | Testing; boots to the title and the attract demo; not in the wizard yet. Shader presets work as on Windows, except that in Steam's Game Mode they draw at the game's 640x480 and gamescope scales the result, so CRT presets show moiré there; `RECOMP_PRESENT_SURFACE=window` in `config/launch.env` draws them at the window's size instead. The keyboard is off by default, as on Windows; `RECOMP_KEYBOARD=1` in `config/launch.env` turns it on. |
-| Mac (Apple silicon) | `macos` (`.dmg`) | Metal | SDL3 (CoreAudio) | Tested: title screen into a race. |
-| Windows 10 or 11 | `windows` (a setup program) | Direct3D 11 | XAudio2 | Played: races at 60 Hz. |
+| Mac (Apple silicon) | `macos` (`.dmg`) | Metal | SDL3 (CoreAudio) | Playable: the front end into a race. |
+| Windows 10 or 11 | `windows` (a setup program) | Direct3D 11 | XAudio2 | Playable: races at 60 Hz. |
 
 The game draws at 640x480 and 4:3, as on the Xbox; a wide window or screen
 is pillarboxed, never stretched. The render scale draws it sharper, and a
@@ -108,8 +108,9 @@ controller settings > Back Grip Buttons > R4 > Keyboard > F10).
 
 ## Known issues
 
-- The sound stutters a little.
-- A full play-through has not been tried.
+- The sound stutters a little, and on the Steam Deck it crackles lightly
+  over the THX logo at boot.
+- A full play-through has not been reported yet.
 
 ## Troubleshooting
 

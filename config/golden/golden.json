@@ -14,6 +14,8 @@
     "RECOMP_KEYBOARD": "0",
     "RECOMP_MOUSE": "0",
     "RECOMP_CONFIG": "none",
+    "RECOMP_MENU": "0",
+    "RECOMP_OVERLAY_STATS": "0",
     "RECOMP_RENDER_SCALE": "1",
     "RECOMP_PRESENT_PACING": "spin",
     "RECOMP_PRESENT_SURFACE": "window"

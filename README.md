@@ -15,7 +15,7 @@ emulator, and no disc in a drive once it is built.
 > | Your computer | Download |
 > |---|---|
 > | Windows 10 or 11 (x86-64) | `ssx3-wizard-<version>-windows-x64.zip` |
-> | Mac (Apple silicon) | `ssx3-wizard-<version>-macos.zip` |
+> | Mac (Apple silicon) | `ssx3-wizard-<version>-macos-arm64.zip` |
 > | Steam Deck or Linux PC | `ssx3-wizard-<version>-linux-x64.tar.gz` |
 <!-- /xbr:readme:download -->
 
@@ -63,22 +63,25 @@ route: [docs/playing.md](docs/playing.md#build-the-game).
 
 ## Status
 
-**An early port.** On all three platforms the game boots through the
-front end into a race with a controller. A full play-through has not been
-tried. The port is made from one release, thought to be the USA one; the
-box above lists what is recorded of it so far.
+**Released and playable.** On all three platforms the game runs from the
+front end into races with a controller, with sound, and the wizard builds
+it for each of them. Nobody has reported a full play-through yet: if
+something stops you, [report it](#report-a-bug). The port is made from
+one release, thought to be the USA one; the box above lists what is
+recorded of it so far.
 
 | You play on | Graphics | State |
 |---|---|---|
-| Windows 10 or 11 | Direct3D 11 | Played: races at 60 Hz. |
-| Steam Deck, Linux (Proton) | Direct3D 11 (DXVK) | Tested: title screen into a race. |
-| Steam Deck, Linux (native, testing) | Direct3D 11 (DXVK-native, Vulkan) | Builds with `ssx3 package linux`; boots to the title and the attract demo. Shader presets work as on Windows, except that in Steam's Game Mode they draw at the game's 640x480 and gamescope scales the result, so CRT presets show moiré there; `RECOMP_PRESENT_SURFACE=window` in `config/launch.env` draws them at the window's size instead. The keyboard is off by default, as on Windows; `RECOMP_KEYBOARD=1` in `config/launch.env` turns it on. Not in the wizard yet. |
-| Mac (Apple silicon) | Metal | Tested: title screen into a race. |
+| Windows 10 or 11 | Direct3D 11 | Playable: races at 60 Hz. |
+| Steam Deck, Linux (Proton) | Direct3D 11 (DXVK) | Playable: the front end into a race. |
+| Mac (Apple silicon) | Metal | Playable: the front end into a race. |
+| Steam Deck, Linux (native, testing) | Direct3D 11 (DXVK-native, Vulkan) | Testing: built with `ssx3 package linux`, not in the wizard yet; details in [docs/playing.md](docs/playing.md#platforms). |
 
-Top known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
+Known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
 
-- The sound stutters a little.
-- A full play-through has not been tried.
+- The sound stutters a little, and on the Steam Deck it crackles lightly
+  over the THX logo at boot.
+- A full play-through has not been reported yet.
 
 ## Saves
 
@@ -102,8 +105,8 @@ hidden unless both games get the same `RECOMP_HDD_DIR`.
 
 F10 on the keyboard (Guide+A, or Back+L3 held on a pad) opens a menu over
 the game while it keeps running. Its pages: Render (scale, aspect,
-filtering), Shaders, Mods, Stats and Controls. Most settings apply at once;
-Save keeps what you changed.
+filtering), Shaders, Audio (volume), Mods, Stats and Controls. Most
+settings apply at once; Save keeps what you changed.
 
 ![The in-game menu's Render page over a race](docs/images/menu.png)
 
