@@ -1,10 +1,54 @@
 # SSX 3
 
-*SSX 3* is an Xbox snowboarding game. This project turns your own copy of
-the USA disc into a game that runs on Windows, a Mac or a Steam Deck. No
-emulator, and no disc in a drive once it is built.
+<!-- xbr:badges -->
+[![Release](https://img.shields.io/github/v/release/apexJCL/ssx3-recomp)](https://github.com/apexJCL/ssx3-recomp/releases/latest) ![Windows](https://img.shields.io/badge/Windows-x64-0078D6) ![macOS](https://img.shields.io/badge/macOS-Apple%20silicon-000000?logo=apple) ![Linux](https://img.shields.io/badge/Linux-testing-FCC624?logo=linux&logoColor=black) ![Steam Deck](https://img.shields.io/badge/Steam%20Deck-Proton-1A9FFF?logo=steamdeck)
+<!-- /xbr:badges -->
 
 ![A rider along the chevron boards on Snow Jam, on a Mac](docs/images/hero.png)
+
+A static recompilation of the Xbox snowboarding game *SSX 3*, built from
+your own disc: it runs natively on Windows and a Mac, and on a Steam Deck
+or Linux PC through Proton (a native Linux build is in testing). Not an
+emulator: the game's code is recompiled into a native program (only the
+Xbox audio chip is emulated).
+
+## Highlights
+
+- **The game's own sound mix:** its sound programs run on an emulated
+  Xbox audio DSP, with their reverb and effect sends, not a plain stereo
+  fold.
+- **Widescreen that shows more mountain:** 16:9, 16:10 or 21:9 widen the
+  view at the sides, with the HUD kept in the 4:3 middle
+  ([compare](#aspect-ratio)).
+- **Render scale with no fixed top:** the 3D drawn at 2560x1920 at 4x, and
+  higher where your GPU allows, instead of the Xbox's 640x480
+  ([compare](#render-scale)).
+- **Anisotropic filtering up to 16x:** the snow stays sharp far down the
+  slope ([compare](#anisotropic-filtering)).
+- **Seamless 2D at high scales:** an option keeps tiled menus and the HUD
+  on the Xbox's pixel grid ([compare](#2d-on-guest-grid)).
+- **CRT and FSR shaders:** crt-lottes and crt-hyllian for an old TV's
+  look, fsr to upscale, and chains saved as profiles of your own
+  ([more](#profile)).
+- **Your choice of scaling filter:** nearest, linear or integer
+  ([compare](#scaling-filter)).
+- **An in-game menu:** F10, Guide+A or Back+L3 opens it over the running
+  game; a pad drives it all, most settings apply at once, and Save keeps
+  them ([more](#the-in-game-menu)).
+- **Controllers just work:** a pad is player 1, with no setup.
+- **Vsync and a master volume** in the menu, and every option in a
+  commented `config.toml`.
+- **Saves in the install's own folder,** and the game's cache drive kept
+  in RAM instead of being rewritten on your disk.
+
+| | |
+|---|---|
+| ![Past the billboard on the first run of Snow Jam](docs/images/race-billboard.png) | ![Between the trees later in the same race](docs/images/race-trees.png) |
+
+## Get started
+
+You need your own copy of the game: there is no game data or game code in
+this repository or its releases.
 
 <!-- xbr:readme:download -->
 > [!TIP]
@@ -18,9 +62,6 @@ emulator, and no disc in a drive once it is built.
 > | Mac (Apple silicon) | `ssx3-wizard-<version>-macos-arm64.zip` |
 > | Steam Deck or Linux PC | `ssx3-wizard-<version>-linux-x64.tar.gz` |
 <!-- /xbr:readme:download -->
-
-**No game is included.** You need your own copy of SSX 3; everything the
-builder makes from it stays on your machines.
 
 <!-- xbr:readme:release -->
 > [!IMPORTANT]
@@ -85,28 +126,19 @@ Known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
 
 ## Saves
 
-An installed game keeps its saves in its own `hdd/` folder (its launcher sets
-`RECOMP_HDD_DIR`). Run without the launcher, the game uses the toolkit's
-hard disk, one per title: `%LOCALAPPDATA%\xboxrecomp\<title id>` on Windows
-(inside the Wine prefix under Proton), `~/.local/share/xboxrecomp/<title id>`
-(`$XDG_DATA_HOME`) elsewhere. Its first run copies this game's saves once
-from the shared `xboxrecomp` folder that older builds used, and leaves that
-folder as it was. Each game then sees only its own disk, so another game's
-saves (a prequel's, which a sequel may look for to unlock a bonus) are
-hidden unless both games get the same `RECOMP_HDD_DIR`.
+An installed game keeps its saves in its own `hdd/` folder. Where a game
+run without its launcher keeps them, and how two games share saves:
+[docs/playing.md](docs/playing.md#saves).
 
-## Showcase
-
-![Past the billboard on the first run of Snow Jam](docs/images/race-billboard.png)
-
-![Between the trees later in the same race](docs/images/race-trees.png)
+## Features in detail
 
 ### The in-game menu
 
 F10 on the keyboard (Guide+A, or Back+L3 held on a pad) opens a menu over
-the game while it keeps running. Its pages: Render (scale, aspect,
-filtering), Shaders, Audio (volume), Mods, Stats and Controls. Most
-settings apply at once; Save keeps what you changed.
+the game while it keeps running. Its sections sit on an icon rail with a
+help pane beside them, among them Render (scale, aspect, filtering),
+Shaders, Audio (volume), Mods, Stats and Controls; LT and RT page between
+them on a pad. Most settings apply at once; Save keeps what you changed.
 
 ![The in-game menu's Render page over a race](docs/images/menu.png)
 
@@ -119,7 +151,7 @@ The wizard also asks for the render scale before it builds.
 
 | Mod | Menu page | What it does | Default |
 |---|---|---|---|
-| **Render scale** | Render | Draws the 3D at 1 to 4 times the Xbox's 640x480: sharper, slower. | 1 |
+| **Render scale** | Render | Draws the 3D at a whole multiple of the Xbox's 640x480, with no fixed top: sharper, slower. | 1 |
 | **Aspect ratio** | Render | Widescreen: 16:9, 16:10 or 21:9 show more at the sides instead of stretching the picture (from the next start). | 4:3 |
 | **Anisotropic filtering** | Render | Sharper ground and walls seen at a slant: 2, 4, 8 or 16. | 0 |
 | **Overscan crop** | Render | Crops the border an old TV hid, and zooms the rest (4:3 only). | 0 |
@@ -202,7 +234,7 @@ The rest: [docs/playing.md](docs/playing.md#troubleshooting).
 ## Report a bug
 
 [Open a bug report](https://github.com/apexJCL/ssx3-recomp/issues/new?template=bug_report.yml):
-the form asks for what we need (your game version, the build version, where
+the form asks for what I need (your game version, the build version, where
 you play, your settings and the logs). Never attach game files, a disc
 image, a save or a built bundle. Problems with the wizard or the `./ssx3`
 commands themselves go to
@@ -216,8 +248,10 @@ commands themselves go to
 | [docs/developers.md](docs/developers.md) | how the port works, building from source, the toolchain and its pins, contributing |
 | [CHANGELOG.md](CHANGELOG.md) | what changed for players in each release |
 
-**Sister project.** [BLiNX 2: Masters of Time & Space](https://github.com/apexJCL/blinx2-recomp)
-is recompiled with the same toolkit and build wizard, and is the furthest along.
+**Sister project.**
+[BLiNX 2: Masters of Time & Space](https://github.com/apexJCL/blinx2-recomp)
+is recompiled with the same toolkit and build wizard, and is the furthest
+along.
 
 ## Legal
 
@@ -225,9 +259,9 @@ This repository contains **no game data and no game code**: no game files,
 assets or saves, and no lifted (recompiled) game code. `src/recomp/gen/` is
 generated on your machine by the pipeline and is never committed.
 
-To build it you need your own legally obtained copy of SSX 3. *SSX 3* is a trademark of Electronic Arts; this project is not affiliated
-with or endorsed by them.
-A bundle made by `ssx3 package` contains your copy of the game and code
+To build it you need your own legally obtained copy of SSX 3. *SSX 3* is a
+trademark of Electronic Arts; this project is not affiliated with or
+endorsed by them. A bundle made by `ssx3 package` contains your copy of the game and code
 generated from it: it is for your own machines only, and is not yours to
 redistribute.
 
@@ -240,5 +274,5 @@ build links in statically carries LGPL-2.1 APU code extracted from xemu: if
 you distribute a built binary, read [NOTICE](NOTICE) first.
 
 Built on [xboxrecomp](https://github.com/sp00nznet/xboxrecomp) by sp00nz,
-through the [apexJCL/xboxrecomp](https://github.com/apexJCL/xboxrecomp) fork, and on
-[xboxrecomp-cli](https://github.com/apexJCL/xboxrecomp-cli).
+through the [apexJCL/xboxrecomp](https://github.com/apexJCL/xboxrecomp)
+fork, and on [xboxrecomp-cli](https://github.com/apexJCL/xboxrecomp-cli).
